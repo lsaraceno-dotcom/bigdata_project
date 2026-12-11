@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_economics
+    columns:
+      - name: code
+        data_tests:
+          - not_null
+      - name: country
+        data_tests:
+          - not_null
+      - name: region
+        data_tests:
+          - not_null
+      - name: year
+        data_tests:
+          - not_null
+      - name: gdp_ppp
+        data_tests:
+          - not_null
+      - name: co2_per_capita
+        data_tests:
+          - not_null

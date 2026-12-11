@@ -1,0 +1,11 @@
+name: world_economics
+version: '1.0.0'
+config-version: 2
+profile: world_economics
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  world_economics:
+    +materialized: view

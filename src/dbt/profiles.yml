@@ -1,0 +1,7 @@
+world_economics:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('PROJECT_ROOT') }}/data/dbt_quality.duckdb"
+      threads: 2
