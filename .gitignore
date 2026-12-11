@@ -1,0 +1,7 @@
+data/
+__pycache__/
+
+src/dbt/target/
+src/dbt/logs/
+src/dbt/.user.yml
+logs/
