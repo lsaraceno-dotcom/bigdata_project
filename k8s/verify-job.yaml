@@ -1,0 +1,52 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  generateName: world-economics-verify-
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: verifier
+          image: "__IMAGE__"
+          envFrom:
+            - secretRef:
+                name: world-economics-s3
+          env:
+            - name: KUBERNETES_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+          command: ["/bin/bash", "-c"]
+          args:
+            - |
+              set -e
+              mkdir -p /tmp/verification/data/input
+              cd /tmp/verification
+
+              S3="s3://$KUBERNETES_NAMESPACE/world-economics"
+
+              for f in gdp co2 countries; do
+                aws s3 cp "$S3/bronze/$f.json" data/input/
+              done
+
+              aws s3 cp "$S3/gold/gold.csv" data/gold.csv
+
+              echo "$KUBERNETES_NAMESPACE"
+              date
+              python /scripts/verify.py
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "128Mi"
+            limits:
+              cpu: "1"
+              memory: "512Mi"
+          volumeMounts:
+            - name: scripts
+              mountPath: /scripts
+      volumes:
+        - name: scripts
+          configMap:
+            name: world-economics-verifier
