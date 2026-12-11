@@ -38,3 +38,13 @@ bash src/run.sh
 The script downloads the sources, uploads Bronze, processes Silver/Gold with DuckDB, verifies results independently in Python, runs dbt tests, runs Spark SQL analytics and creates the Iceberg table with two snapshots (2000–2022, then 2023). Outputs are stored under the current Onyxia namespace.
 
 To rerun using the existing Bronze snapshot, run `bash src/run.sh --resume`. Existing Iceberg data is reused without appending 2023 twice. Use a fresh project namespace/prefix for a new source extract if the API data has changed. Numbered execution screenshots are in `evidence/`.
+
+### Kubernetes verification
+
+With `kubectl` configured for the Onyxia namespace, run:
+
+```bash
+bash k8s/run-job.sh
+```
+
+The Job retrieves Bronze and Gold data from S3 and independently verifies all 96 numerical results. It uses a ConfigMap for the script and a Kubernetes Secret for S3 credentials.
