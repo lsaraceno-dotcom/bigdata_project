@@ -4,7 +4,7 @@
 
 ## Prerequisites
 
-Onyxia VSCode PySpark environment (2 vCPU and 4 GB RAM recommended), Java, Python, `uv`, `curl`, AWS CLI with valid S3 credentials, Git, and internet access. DuckDB, dbt-duckdb, PySpark 4.1.1 and the Iceberg runtime are resolved by the pipeline scripts; the regional analysis uses the environment's Spark installation.
+Onyxia VSCode PySpark environment, Java, Python, `uv`, `curl`, AWS CLI with valid S3 credentials, Git, and internet access. DuckDB, dbt-duckdb, PySpark 4.1.1 and the Iceberg runtime are resolved by the pipeline scripts; the regional analysis uses the environment's Spark installation.
 
 ## Dataset
 
